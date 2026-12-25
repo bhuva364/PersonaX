@@ -50,18 +50,21 @@ MATCH_ANALYSIS_RESPONSE_FORMAT = {
 }
 
 
+LOCAL_CORS_ORIGINS = (
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:4173",
+    "http://127.0.0.1:4173",
+)
+
+
 def _cors_origins() -> list[str]:
-    default = (
-        "http://localhost:5173,"
-        "http://127.0.0.1:5173,"
-        "http://localhost:4173,"
-        "http://127.0.0.1:4173"
-    )
-    return [
+    configured_origins = [
         origin.strip()
-        for origin in os.getenv("CORS_ORIGINS", default).split(",")
+        for origin in os.getenv("CORS_ORIGINS", "").split(",")
         if origin.strip()
     ]
+    return list(dict.fromkeys([*LOCAL_CORS_ORIGINS, *configured_origins]))
 
 
 def load_candidate() -> CandidateProfile:
