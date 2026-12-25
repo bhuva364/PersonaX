@@ -1,0 +1,93 @@
+{
+  "name": "Raj",
+  "full_name": "Bhuva Raj Dineshbhai",
+  "headline": "B.Tech CSE (AI) Student | Aspiring AI Engineer",
+  "summary": "Computer Science student specializing in Artificial Intelligence, building machine learning and LLM-powered applications. Interested in AI engineering, generative AI, and intelligent systems.",
+  "location": "Vadodara, Gujarat, India",
+  "contact": {
+    "phone": "9265451881",
+    "email": "rajbhuva91@gmail.com"
+  },
+  "education": [
+    {
+      "institution": "Parul University",
+      "degree": "B.Tech Computer Science and Engineering",
+      "specialization": "Artificial Intelligence",
+      "period": "2024–2028",
+      "cgpa": 8.68,
+      "percentage": null,
+      "coursework": []
+    },
+    {
+      "institution": "Shree Gyan Bharti Sankul",
+      "degree": "Class 12, GSEB",
+      "specialization": "",
+      "period": "2024",
+      "cgpa": null,
+      "percentage": 70.16,
+      "coursework": []
+    }
+  ],
+  "skills": [
+    "Python", "Java", "JavaScript", "C",
+    "Machine Learning", "Prompt Engineering",
+    "FastAPI", "Pydantic", "Git", "GitHub"
+  ],
+  "skill_categories": {
+    "programming": ["Python", "Java", "JavaScript", "C"],
+    "ai_and_ml": ["Machine Learning", "Prompt Engineering"],
+    "ai_engineering_learning": [
+      "RAG", "LLM application development", "AI agents"
+    ],
+    "frameworks": ["FastAPI", "Pydantic"],
+    "tools": ["Git", "GitHub", "VS Code", "Groq"]
+  },
+  "projects": [
+    {
+      "name": "F1 Race Strategy and Tyre Degradation Simulator",
+      "description": "Uses 2024 OpenF1 lap data to analyze tyre degradation and compare race strategies.",
+      "technologies": ["Python", "Pandas", "Scikit-learn"],
+      "highlights": [
+        "Built empirical tyre-age curves for the strategy simulator.",
+        "Evaluated a separate HistGradientBoosting model on held-out races.",
+        "Compared strategies under different fuel-correction assumptions."
+      ],
+      "github": null,
+      "demo": null
+    },
+    {
+      "name": "InterviewIQ",
+      "description": "Interview practice and resume analysis application in development.",
+      "technologies": ["Python", "LLM"],
+      "highlights": [
+        "Designed resume analysis and adjustable interview difficulty.",
+        "Planned interview feedback and downloadable reports."
+      ],
+      "github": null,
+      "demo": null
+    },
+    {
+      "name": "PersonaX",
+      "description": "AI portfolio assistant that answers recruiter questions from candidate data and analyzes job descriptions.",
+      "technologies": ["FastAPI", "Groq", "Pydantic", "React"],
+      "highlights": [
+        "Developing profile-grounded chat with streaming responses.",
+        "Implementing job-description matching."
+      ],
+      "github": "https://github.com/bhuva364/PersonaX",
+      "demo": null
+    }
+  ],
+  "experience": [],
+  "certifications": [
+    "Python — IBM",
+    "Statistics — IBM",
+    "HTML and CSS — Pearson",
+    "JavaScript — Pearson",
+    "NPTEL"
+  ],
+  "achievements": [],
+  "social_links": {
+    "github": "https://github.com/bhuva364"
+  }
+}
