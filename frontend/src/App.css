@@ -993,11 +993,29 @@
   line-height: 1.5;
 }
 
+.matcher-error {
+  margin: 11px 0 0;
+  color: #ffb7a9;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.app-shell[data-theme='light'] .matcher-error {
+  color: #8a3026;
+}
+
 .matcher-results-panel__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+}
+
+.matcher-loading {
+  margin: 14px 0 0;
+  color: var(--color-violet-soft);
+  font-size: 0.76rem;
+  line-height: 1.5;
 }
 
 .match-score {
@@ -1040,6 +1058,26 @@
   color: var(--color-text-faint);
   font-size: 0.73rem;
   line-height: 1.6;
+}
+
+.match-skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.match-skill-list li {
+  max-width: 100%;
+  padding: 5px 9px;
+  border: 1px solid var(--color-border);
+  background: var(--color-panel-raised);
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .matcher-disclaimer {
