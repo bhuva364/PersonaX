@@ -1,158 +1,207 @@
+<div align="center">
+
+<img src="frontend/public/favicon.svg" alt="PersonaX logo" width="110" />
+
 # PersonaX
 
-PersonaX is a recruiter-focused portfolio with Nova, a profile-grounded AI
-assistant and job-match analyzer.
+### AI-Powered Portfolio & Recruiter Assistant
 
-> Beyond the résumé. Ask Nova.
+Explore a candidate's profile, chat with Nova, and compare skills against a job description.
 
-## Project layout
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_PersonaX-000000?style=for-the-badge&logo=vercel)](https://personax-eight.vercel.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github)](https://github.com/bhuva364/PersonaX)
+[![API Docs](https://img.shields.io/badge/API-Documentation-009688?style=for-the-badge&logo=fastapi)](https://personax-api-three.vercel.app/docs)
 
-- `backend/` — FastAPI API, candidate profile, and backend tests
-- `frontend/` — React, Vite, and TypeScript application
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
 
-## Local development on Windows
+</div>
 
-Use two PowerShell terminals from the project root.
+---
 
-### 1. Start the API
+## About PersonaX
+
+PersonaX is an AI-powered portfolio that gives recruiters a way to explore a candidate's background beyond a traditional résumé.
+
+Its recruiter assistant, **Nova**, answers questions using a structured candidate profile. Recruiters can also paste a job description into the job matcher to see how the candidate's profile aligns with the role.
+
+The project combines a React and TypeScript frontend, a FastAPI backend, and LLM integration through the Groq API. Both the frontend and backend are deployed on Vercel.
+
+## Features
+
+| Feature | Description |
+|---|---|
+| Nova recruiter chat | Ask questions about the candidate's education, skills, and projects. |
+| Profile-grounded answers | Use the candidate profile as the source for answers and return a fallback when information is unavailable. |
+| Job match analyzer | Compare a job description with the candidate's profile. |
+| Portfolio sections | Explore the candidate's background and selected work. |
+| Theme toggle | Switch between light and dark themes. |
+| Responsive design | Browse the portfolio on desktop and mobile. |
+| API tests | Test backend routes, chat clearing, and CORS configuration. |
+
+## How It Works
+
+1. A recruiter opens the portfolio and asks Nova a question.
+2. The React frontend sends the request to the FastAPI backend.
+3. The backend uses the candidate profile and sends the relevant request to Groq.
+4. Nova's answer is returned to the frontend.
+5. For job matching, the recruiter submits a job description for comparison with the candidate profile.
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Styling | CSS |
+| Backend | Python, FastAPI, Uvicorn |
+| AI integration | Groq API |
+| Candidate data | JSON |
+| Testing | Pytest |
+| Deployment | Vercel |
+
+## Project Structure
+
+```text
+PersonaX/
+├── backend/
+│   ├── main.py
+│   ├── models.py
+│   ├── candidate.json
+│   ├── requirements.txt
+│   ├── .env.example
+│   └── tests/
+│       ├── test_clear_chat.py
+│       ├── test_cors_config.py
+│       └── test_match_route.py
+├── frontend/
+│   ├── public/
+│   │   └── favicon.svg
+│   ├── src/
+│   │   ├── components/
+│   │   ├── data/
+│   │   ├── services/
+│   │   ├── App.tsx
+│   │   └── main.tsx
+│   ├── .env.example
+│   ├── package.json
+│   ├── vercel.json
+│   └── vite.config.ts
+├── PROJECT_PROGRESS.md
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10 or later
+- Node.js and npm
+- Git
+- A Groq API key
+
+### 1. Clone the repository
 
 ```powershell
-Set-Location .\backend
-py -m venv .venv
+git clone https://github.com/bhuva364/PersonaX.git
+cd PersonaX
+```
+
+### 2. Set up the backend
+
+Run these commands in PowerShell:
+
+```powershell
+cd backend
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-if (-not (Test-Path .\.env)) { Copy-Item .\.env.example .\.env }
+pip install -r requirements.txt
+Copy-Item .env.example .env
 ```
 
-Edit `backend\.env` and set `GROQ_API_KEY` to your backend-only Groq key. Keep
-the `.env` file private and out of Git. The local CORS origins in the example
-work with the Vite development server.
+Open `backend/.env` and replace the placeholder with your Groq API key:
 
-```powershell
-python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```env
+GROQ_API_KEY=your_groq_api_key
 ```
 
-The API is available at `http://127.0.0.1:8000`; interactive documentation is
-at `/docs`. Check it in the second terminal:
+Start the backend:
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:8000/
-Invoke-RestMethod http://127.0.0.1:8000/health
+python -m uvicorn main:app --reload
 ```
 
-### 2. Start the frontend
+- API: http://127.0.0.1:8000
+- API documentation: http://127.0.0.1:8000/docs
+
+### 3. Set up the frontend
+
+Open a second terminal from the project root:
 
 ```powershell
-Set-Location .\frontend
-if (-not (Test-Path .\.env.local)) { Copy-Item .\.env.example .\.env.local }
+cd frontend
 npm install
-npm run dev
+Copy-Item .env.example .env
 ```
 
-`frontend\.env.local` should contain:
+Set the following in `frontend/.env`:
 
-```dotenv
+```env
 VITE_API_BASE_URL=http://127.0.0.1:8000
 ```
 
-Vite exposes `VITE_` variables to browser code. Use this variable only for the
-public API base URL; **never put `GROQ_API_KEY` or other secrets in a `VITE_`
-variable**.
-
-### Backend tests
-
-From `backend\`, install the test-only packages and run the suite:
+Start the frontend:
 
 ```powershell
-python -m pip install pytest httpx
-python -m pytest -q
+npm run dev
 ```
 
-The runtime packages are listed in `backend\requirements.txt`; test tools are
-not needed by the hosted API.
+Open http://localhost:5173 in your browser.
 
-## Deploy the backend to Render
+To stop either server, press `Ctrl + C` in its terminal.
 
-The backend must be hosted separately from Vercel and reachable over public
-HTTPS. For example, create a **Web Service** on Render connected to this
-repository and configure:
+## Testing
 
-| Render setting | Value |
-| --- | --- |
-| Root Directory | `backend` |
-| Runtime | Python |
-| Build Command | `pip install -r requirements.txt` |
-| Start Command | `uvicorn main:app --host 0.0.0.0 --port $PORT` |
-| Health Check Path | `/health` |
-
-In the Render service's environment settings, add:
-
-- `GROQ_API_KEY` — the secret Groq API key; keep it only on the backend host.
-- `CORS_ORIGINS` — comma-separated, exact frontend origins, with no path or
-  trailing slash. For example:
-  `https://personax.example,https://personax.vercel.app`.
-- `GROQ_MODEL` — optional; defaults to `openai/gpt-oss-20b`.
-
-The backend always includes the local Vite origins and adds origins from
-`CORS_ORIGINS`. Add the production Vercel domain and any custom domain. If you
-want to use Vercel preview deployments, add their exact origins too; do not use
-a wildcard origin. Do not upload or commit `.env`; enter the key through the
-host's secret/environment-variable settings.
-
-Nova's chat sessions are held in backend memory. Keep the service on one
-instance while testing follow-ups; restarting or scaling to multiple instances
-can lose or separate in-memory conversation history.
-
-## Deploy the frontend to Vercel
-
-Create a Vercel project connected to this repository. In **Project Settings >
-Build and Deployment**, set:
-
-| Vercel setting | Value |
-| --- | --- |
-| Root Directory | `frontend` |
-| Framework Preset | Vite |
-| Build Command | `npm run build` |
-| Output Directory | `dist` |
-
-`frontend\vercel.json` pins the Vite framework, build command, and output
-directory. The app uses section-anchor navigation rather than client-side
-routes, so no SPA rewrite is required.
-
-Add the following Vercel environment variable for the Production environment:
-
-```text
-VITE_API_BASE_URL=https://<your-backend-service>.onrender.com
-```
-
-Use the public HTTPS URL assigned to the backend host, without a trailing
-slash. This value is embedded in the frontend build, so redeploy after changing
-it. Set it separately for Preview if those deployments should call the API.
-Never add `GROQ_API_KEY` to Vercel or to any `VITE_` variable.
-
-## Production smoke test
-
-After both hosts finish deploying, substitute the actual backend URL and check
-its health endpoint from PowerShell:
+From the `backend` directory, with the virtual environment activated:
 
 ```powershell
-$ApiBase = "https://<your-backend-service>.onrender.com"
-Invoke-RestMethod "$ApiBase/health"
+python -m pytest tests
 ```
 
-Then open the Vercel site in a browser and verify:
+The backend test suite covers chat clearing, CORS configuration, and the job match route.
 
-1. Ask Nova a question and confirm text streams into the conversation.
-2. Ask a follow-up that refers to the first answer; confirm the same chat
-   session is used.
-3. Select **Clear chat**; confirm the conversation resets without a warning.
-   In the browser Network panel, the `DELETE /chat/{session_id}` request should
-   return `200`.
-4. Paste a job description into Job Matcher and select **Analyze role**.
-   Confirm the estimated score, matching skills, requirements without profile
-   evidence, and recommendation appear.
+## Deployment
 
-The API endpoints are `POST /chat/stream`, `DELETE /chat/{session_id}`, and
-`POST /match`. The match request uses `{"job_description":"..."}`; its response
-contains `match_score`, `matching_skills`, `missing_skills`, and
-`recommendation`.
+The live application uses two Vercel projects connected to the same GitHub repository.
+
+| Setting | Backend | Frontend |
+|---|---|---|
+| Root directory | `backend` | `frontend` |
+| Framework | FastAPI | Vite |
+| Environment variable | `GROQ_API_KEY` | `VITE_API_BASE_URL` |
+| Variable value | Your Groq API key | `https://personax-api-three.vercel.app` |
+
+The backend must allow the frontend's origin in its CORS configuration. Redeploy the affected project after changing environment variables.
+
+**Keep API keys private.** Never commit `.env` files or put a Groq key in a `VITE_` variable, since frontend variables can be exposed to the browser.
+
+## Live Links
+
+- [Open PersonaX](https://personax-eight.vercel.app/)
+- [Explore the backend API](https://personax-api-three.vercel.app/docs)
+- [View the GitHub repository](https://github.com/bhuva364/PersonaX)
+
+## Author
+
+Built by [Raj Bhuva](https://github.com/bhuva364), a B.Tech CSE (AI) student and aspiring AI engineer.
+
+---
+
+<div align="center">
+
+If you find PersonaX useful, consider giving the repository a star.
+
+</div>
